@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "modes": [
+    "fast",
+    "balanced",
+    "quality"
+  ],
+  "filters": [
+    {
+      "id": "cartoon",
+      "name": "Cartoon",
+      "description": "Edge-preserving smoothing, soft OKLab lightness banding (hue kept, gamut-mapped) and ink outlines.",
+      "params": {
+        "intensity": {
+          "default": 1.0,
+          "min": 0.0,
+          "max": 1.0,
+          "desc": "Effect strength (0 = original video)"
+        },
+        "bands": {
+          "default": 5.0,
+          "min": 2.0,
+          "max": 16.0,
+          "desc": "Number of lightness bands"
+        },
+        "band_soft": {
+          "default": 0.12,
+          "min": 0.01,
+          "max": 0.5,
+          "desc": "Softness of band transitions"
+        },
+        "smooth_range": {
+          "default": 0.12,
+          "min": 0.02,
+          "max": 0.5,
+          "desc": "Colour range of the smoothing filter"
+        },
+        "detail": {
+          "default": 0.15,
+          "min": 0.0,
+          "max": 1.0,
+          "desc": "Mix back original fine detail"
+        },
+        "saturation": {
+          "default": 1.15,
+          "min": 0.0,
+          "max": 2.0,
+          "desc": "Chroma multiplier (OKLab)"
+        },
+        "outline": {
+          "default": 0.85,
+          "min": 0.0,
+          "max": 1.0,
+          "desc": "Outline strength"
+        },
+        "outline_thresh": {
+          "default": 0.1,
+          "min": 0.0,
+          "max": 1.0,
+          "desc": "Edge threshold"
+        },
+        "outline_soft": {
+          "default": 0.08,
+          "min": 0.005,
+          "max": 0.5,
+          "desc": "Edge softness"
+        },
+        "outline_width": {
+          "default": 1.0,
+          "min": 0.5,
+          "max": 3.0,
+          "desc": "Outline thickness (smoothed-texel units)"
+        },
+        "outline_dark": {
+          "default": 0.85,
+          "min": 0.0,
+          "max": 1.0,
+          "desc": "How much the ink darkens the local colour"
+        }
+      },
+      "default_style": "Classic cartoon",
+      "styles": {
+        "Classic cartoon": {},
+        "Anime": {
+          "bands": 7.0,
+          "band_soft": 0.2,
+          "smooth_range": 0.08,
+          "detail": 0.25,
+          "saturation": 1.1,
+          "outline": 0.6,
+          "outline_thresh": 0.14,
+          "outline_soft": 0.1,
+          "outline_width": 0.8,
+          "outline_dark": 0.6
+        },
+        "Comic book": {
+          "bands": 4.0,
+          "band_soft": 0.05,
+          "smooth_range": 0.15,
+          "detail": 0.1,
+          "saturation": 1.35,
+          "outline": 1.0,
+          "outline_thresh": 0.07,
+          "outline_soft": 0.05,
+          "outline_width": 1.4,
+          "outline_dark": 1.0
+        },
+        "Cel-shaded": {
+          "bands": 3.0,
+          "band_soft": 0.03,
+          "smooth_range": 0.14,
+          "detail": 0.0,
+          "saturation": 1.15,
+          "outline": 0.9,
+          "outline_thresh": 0.1,
+          "outline_soft": 0.05,
+          "outline_width": 1.1,
+          "outline_dark": 0.9
+        },
+        "Soft painting": {
+          "bands": 10.0,
+          "band_soft": 0.4,
+          "smooth_range": 0.2,
+          "detail": 0.3,
+          "saturation": 1.05,
+          "outline": 0.2,
+          "outline_thresh": 0.18,
+          "outline_soft": 0.25,
+          "outline_width": 1.6,
+          "outline_dark": 0.4
+        }
+      },
+      "cost": {
+        "fast": "low",
+        "balanced": "medium",
+        "quality": "high"
+      },
+      "shader": "~~/shaders/cartoon_{mode}.glsl"
+    }
+  ]
+}

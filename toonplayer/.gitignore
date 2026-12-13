@@ -1,0 +1,7 @@
+dev/mpv/
+dev/*.7z
+dev/out/
+__pycache__/
+*.pyc
+tools/tests/out/
+tools/bench/out/

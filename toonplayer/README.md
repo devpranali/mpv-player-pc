@@ -9,6 +9,8 @@ powershell -File dev\run.ps1 "C:\path\video.mp4" # prebuilt mpv in dev\mpv + thi
 ```
 Keys: `c` on/off, `v`/`V` next/prev style, `b` mode (fast/balanced/quality), `Ctrl+Up/Down` intensity,
 `Alt+f`/`Alt+F` focus next/prev filter, `Alt+g` add/remove focused filter (stacking), `Ctrl+a` auto quality.
+UI (uosc + thumbfast): right-click or `MENU` = menu, `T` = filter menu, `Ctrl+o` = open file/folder browser,
+`s` subtitles, `a` audio tracks, `p` playlist, `<` / `>` previous/next video in folder.
 
 ## Tests
 ```
